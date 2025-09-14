@@ -1,0 +1,52 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a1a2e"/>
+            <stop offset="100%" style="stop-color:#16213e"/>
+        </linearGradient>
+        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ffd700"/>
+            <stop offset="50%" style="stop-color:#ffed4e"/>
+            <stop offset="100%" style="stop-color:#ffc107"/>
+        </linearGradient>
+        <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e8e8e8"/>
+            <stop offset="50%" style="stop-color:#f5f5f5"/>
+            <stop offset="100%" style="stop-color:#d4d4d4"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Background -->
+    <rect width="32" height="32" rx="6" fill="url(#bgGrad)"/>
+
+    <!-- Mystical star/compass background -->
+    <g opacity="0.3">
+        <path d="M16 4 L18 12 L26 10 L20 16 L28 18 L20 20 L26 26 L18 20 L16 28 L14 20 L6 26 L12 20 L4 18 L12 16 L6 10 L14 12 Z"
+              fill="url(#silverGrad)" stroke="none"/>
+    </g>
+
+    <!-- Graduation cap -->
+    <g transform="translate(6, 8)">
+        <!-- Cap base -->
+        <ellipse cx="10" cy="8" rx="9" ry="3" fill="url(#goldGrad)"/>
+        <!-- Cap top -->
+        <rect x="4" y="6" width="12" height="4" rx="1" fill="url(#goldGrad)"/>
+        <!-- Tassel -->
+        <line x1="15" y1="7" x2="18" y2="4" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <circle cx="18" cy="4" r="1" fill="url(#goldGrad)"/>
+    </g>
+
+    <!-- Crystal/diamond destiny symbol -->
+    <g transform="translate(18, 18)" opacity="0.9">
+        <path d="M0 -4 L3 -1 L0 4 L-3 -1 Z" fill="url(#silverGrad)" stroke="#ffffff" stroke-width="0.5"/>
+        <!-- Inner sparkle -->
+        <circle cx="0" cy="0" r="1" fill="#ffffff" opacity="0.8"/>
+    </g>
+
+    <!-- Connecting energy line -->
+    <path d="M16 12 Q20 14 18 18" stroke="url(#goldGrad)" stroke-width="1" fill="none" opacity="0.7"/>
+
+    <!-- Corner accent dots -->
+    <circle cx="6" cy="6" r="1" fill="url(#goldGrad)" opacity="0.6"/>
+    <circle cx="26" cy="26" r="1" fill="url(#silverGrad)" opacity="0.6"/>
+</svg>

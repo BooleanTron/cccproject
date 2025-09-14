@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Degree or Destiny⁉️</title>
+    <link rel="icon" type="image/svg+xml" href="./static/favicon.svg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: #ffffff;
+            background: url('static/road.jpg') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Glass morphism overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: -2;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .hero-section {
+            color: white;
+            padding: 80px 40px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+                transform: scale(1);
+            }
+            to {
+                filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
+                transform: scale(1.02);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            color: #f0f0f0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.85;
+            line-height: 1.8;
+            color: #e8e8e8;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-flow {
+            padding: 0 20px;
+        }
+
+        .text-block {
+            padding: 50px 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 30px 0;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            color: #f5f5f5;
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .text-block.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .text-block:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                    0 20px 40px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .text-block h2, .text-block h3 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .highlight-text {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 30px 0;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+            font-style: italic;
+            backdrop-filter: blur(10px);
+            color: #f0f0f0;
+            box-shadow:
+                    0 4px 16px rgba(0, 0, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-text:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(10px);
+        }
+
+        .video-gallery {
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            margin: 60px 20px;
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .video-gallery h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #ffffff;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .video-container {
+            position: relative;
+            aspect-ratio: 9/16;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .video-container:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow:
+                    0 25px 50px rgba(0,0,0,0.4),
+                    0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(45deg, #333, #666);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .video-container:hover video {
+            opacity: 1;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2), transparent);
+            color: white;
+            padding: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .meme-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            margin: 60px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .meme-container {
+            display: inline-block;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: rotate(-2deg);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .meme-container:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .meme-container img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0.9;
+        }
+
+        .survey-section {
+            padding: 80px 40px;
+            color: white;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin: 60px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .survey-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .survey-description {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e8e8e8;
+            opacity: 0.9;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 40px;
+            color: white;
+            box-shadow:
+                    0 20px 40px rgba(0,0,0,0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #f0f0f0;
+        }
+
+        .form-group select,
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input[type="text"]:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group select option {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f0f0f0;
+            cursor: pointer;
+        }
+
+        .radio-option:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 100%;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+            box-shadow:
+                    0 15px 35px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 25s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            }
+            95% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced glass reflections */
+        .hero-section::after,
+        .text-block::after,
+        .video-gallery::after,
+        .survey-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.2) 20%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0.2) 80%,
+            transparent 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Pulse animation for interactive elements */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        .video-container:hover {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Media queries */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .content-flow,
+            .hero-section,
+            .survey-section {
+                margin: 10px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="floating-particles" id="particles"></div>
+
+<div class="main-container">
+    <div class="hero-section">
+        <h1 class="hero-title">Degree or Destiny⁉️</h1>
+        <p class="hero-subtitle">Your Future: Is It Written or Are You Writing It?</p>
+        <p class="hero-description">
+            For centuries, philosophers, leaders, and artists have debated the greatest force that shapes our lives: our own determined effort or a preordained destiny. This is your invitation to explore that tension, find your own answer, and discover how to build a meaningful life at the intersection of Plan and Providence.
+        </p>
+    </div>
+
+    <div class="content-flow">
+        <div class="text-block">
+            <h2 style="font-size: 2.5rem; margin-bottom: 30px;">The Central Question</h2>
+            <p>What determines our success, our relationships, and our ultimate path? This exploration is dedicated to understanding the dynamic interplay between two powerful forces that shape human existence.</p>
+
+            <div class="highlight-text">
+                <strong>Degree (The Architect):</strong> This represents our agency—our education, our hard work, our choices, and our relentless effort. It's the belief that we can design our future through deliberate action, learning, and perseverance. It is the power of the plan.
+            </div>
+
+            <div class="highlight-text">
+                <strong>Destiny (The Current):</strong> This represents the forces beyond our control—innate talent, chance encounters, unforeseen circumstances, and perhaps even fate. It's the notion that there is a current carrying us toward a predetermined end, and our role is to navigate it with grace and awareness.
+            </div>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">The Modern Dilemma</h3>
+            <p>In today's rapidly evolving world, the traditional markers of success are being challenged. A college degree, once considered the golden ticket to prosperity, now competes with alternative paths like entrepreneurship, digital skills, creative pursuits, and innovative thinking. Meanwhile, stories of overnight success and viral fame suggest that destiny might play a larger role than we'd like to admit.</p>
+
+            <p>Consider the tech entrepreneurs who dropped out of college to build billion-dollar companies. Were they following their destiny, or did their degree-less path become their greatest asset? What about the countless individuals with advanced degrees who struggle to find meaningful work? Are they victims of circumstance, or have they not yet discovered their true calling?</p>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">Historical Perspectives</h3>
+            <p>Throughout history, societies have grappled with this fundamental question. Ancient Greeks believed in the Fates—three sisters who spun, measured, and cut the thread of human life. Yet they also celebrated human excellence (arete) and the pursuit of knowledge. The Renaissance celebrated human potential and individual achievement, while Eastern philosophies often emphasized acceptance of one's dharma or life path.</p>
+
+            <p>The Industrial Revolution introduced formal education systems and standardized paths to success, making degrees increasingly important. But the Digital Age has once again disrupted these patterns, creating new opportunities for those willing to chart unconventional courses.</p>
+        </div>
+    </div>
+
+    <div class="video-gallery">
+        <h2>Mini Interviews</h2>
+        <div class="video-grid">
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/raviSinterview1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/raviSinterview2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/raviSinterview3.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/satvikSinterview1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/gauriSinterview1.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+            <div class="video-container" onclick="playVideo(this)">
+                <video preload="metadata">
+                    <source src="static/gauriSinterview2.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="content-flow">
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">The Science of Success</h3>
+            <p>Recent research in psychology and sociology has shed new light on this age-old debate. Studies on grit by Angela Duckworth suggest that passion and perseverance for long-term goals are more predictive of success than talent. This supports the "degree" side of the argument—that deliberate effort and sustained learning matter more than natural gifts.</p>
+
+            <p>However, research on serendipity and network effects shows that chance encounters and being in the right place at the right time play crucial roles in career success. Malcolm Gladwell's concept of "outliers" demonstrates how external factors like birth date, cultural background, and historical timing can significantly impact achievement.</p>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">The Paradox of Choice</h3>
+            <p>Today's generation faces an unprecedented array of career options. With online courses, remote work, global connectivity, and emerging industries, the traditional career ladder has become a jungle gym. This abundance of choice can be both liberating and paralyzing.</p>
+
+            <p>Some thrive in this environment, crafting unique paths that combine multiple interests and skills. Others feel overwhelmed by the options and long for clearer guidance. The question becomes: in a world of infinite possibilities, how do we choose our direction? Do we follow our passions, pursue stable careers, or wait for signs of our calling?</p>
+        </div>
+    </div>
+
+    <div class="meme-section">
+        <h3 style="font-size: 2rem; margin-bottom: 30px;">The Internet's Take</h3>
+        <div class="meme-container">
+            <img src="https://imgflip.com/i/a5zdtp" alt="Degree vs Destiny Meme" onerror="this.style.display='none';">
+        </div>
+        <p style="margin-top: 20px; font-style: italic; opacity: 0.8;">Sometimes the internet captures our dilemmas better than academic papers...</p>
+    </div>
+
+    <div class="content-flow">
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">Case Studies in Success</h3>
+            <p><strong>The Dropout Billionaire:</strong> While stories of college dropouts who became tech titans capture headlines, they represent a tiny fraction of entrepreneurs. For every Bill Gates or Mark Zuckerberg, there are thousands of successful business leaders with traditional educational backgrounds. The key insight isn't that degrees are irrelevant, but that exceptional circumstances sometimes require exceptional decisions.</p>
+
+            <p><strong>The Late Bloomer:</strong> Consider Julia Child, who didn't publish her first cookbook until age 49, or Laura Ingalls Wilder, who wrote the Little House series in her 60s. Their stories suggest that destiny might not follow conventional timelines, and that formal education (or lack thereof) in youth doesn't determine life outcomes.</p>
+
+            <p><strong>The Pivotal Moment:</strong> Many successful people point to chance encounters that changed their lives—a conversation with a stranger, a book discovered by accident, or an unexpected opportunity. These moments suggest that while we can prepare ourselves through education and effort, we must also remain open to the unexpected.</p>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">The Global Perspective</h3>
+            <p>The degree-versus-destiny debate varies significantly across cultures and economic contexts. In countries with strong social safety nets, young people might feel more freedom to pursue unconventional paths. In developing economies, formal education might represent the most reliable path to upward mobility.</p>
+
+            <p>Cultural values also play a role. Some societies emphasize collective responsibility and predetermined roles, while others celebrate individual achievement and self-determination. Understanding these differences helps us recognize that there's no universal answer to our central question.</p>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">Technology and the Future of Work</h3>
+            <p>Artificial intelligence, automation, and digital platforms are reshaping the employment landscape. Some jobs that required extensive education are being automated, while new opportunities emerge in fields that didn't exist a decade ago. This technological disruption challenges traditional assumptions about career planning and educational investment.</p>
+
+            <p>The rise of the creator economy, gig work, and remote collaboration has democratized opportunity while also increasing uncertainty. Success increasingly depends on adaptability, continuous learning, and the ability to navigate ambiguity—skills that aren't necessarily captured by traditional degrees.</p>
+        </div>
+
+        <div class="text-block">
+            <h3 style="font-size: 2rem; margin-bottom: 20px;">Finding Your Own Answer</h3>
+            <p>Perhaps the most important insight from this exploration is that the degree-versus-destiny question isn't binary. Most successful lives involve elements of both planning and serendipity, effort and opportunity, structure and spontaneity.</p>
+
+            <p>The key might be developing what researchers call "planned happenstance"—actively putting yourself in situations where positive chance events are more likely to occur. This involves pursuing education and skills (degree) while remaining open to unexpected opportunities (destiny).</p>
+
+            <p>Your path will be unique, influenced by your circumstances, values, talents, and the historical moment you're living in. The goal isn't to solve the degree-versus-destiny debate definitively, but to become more conscious of how both forces operate in your life and how you can work with them constructively.</p>
+        </div>
+    </div>
+
+    <div class="survey-section">
+        <h2 class="survey-title">Share Your Perspective</h2>
+        <p class="survey-description">Help us understand how others navigate this fundamental life question. Your insights will contribute to our ongoing research.</p>
+
+        <div class="form-container">
+            <form id="form" method="POST" action="https://script.google.com/a/macros/snu.edu.in/s/AKfycbxUKUmJDofvcoxV8SdL-KRdFD9gwD6Y6S5kgmxtVIFWUa_64v0XZo9K9wdk1kbTXC4D/exec">
+                <div class="form-group">
+                    <label for="education">What is your current level of education?</label>
+                    <select id="education" name="education" required>
+                        <option value="">Choose…</option>
+                        <option>High school</option>
+                        <option>Undergraduate</option>
+                        <option>Postgraduate</option>
+                        <option>Vocational/Trade</option>
+                        <option>Self-taught / Non-degree</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="career_goal">Primary career goal / life aspiration</label>
+                    <input id="career_goal" name="career_goal" type="text" placeholder="What drives you forward?">
+                </div>
+
+                <div class="form-group">
+                    <label>Do you believe having a degree is essential for achieving success in your chosen field?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q3" value="Strongly agree" required> Strongly agree
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q3" value="Agree"> Agree
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q3" value="Neutral"> Neutral
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q3" value="Disagree"> Disagree
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q3" value="Strongly disagree"> Strongly disagree
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>How much weight do employers place on degrees compared to skills/experience?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q4" value="Mostly degree" required> Mostly degree
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q4" value="Equal"> Equal
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q4" value="Mostly skills"> Mostly skills
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Would you pursue a degree even if your dream destination didn't require one?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q5" value="Yes" required> Yes
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q5" value="No"> No
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q5" value="Maybe"> Maybe
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>If you had to choose, which would you prefer?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q6" value="Prestigious degree + average career"> A prestigious degree but an average career outcome
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q6" value="Modest degree + excellent career"> A modest degree but an excellent career outcome
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Success: path (degree) or outcome (destination)?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q7" value="Path (degree)"> Path (degree)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q7" value="Outcome (destination)"> Outcome (destination)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q7" value="Both equally"> Both equally
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="q8">How important is personal satisfaction compared to financial stability?</label>
+                    <select name="q8" id="q8" required>
+                        <option value="">Choose…</option>
+                        <option>Much more important</option>
+                        <option>Slightly more important</option>
+                        <option>Equal</option>
+                        <option>Less important</option>
+                        <option>Not important</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>What motivates you more in your journey?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q9" value="Learning process (degree)"> The learning process (degree)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q9" value="End result (destination)"> The end result (destination)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q9" value="Both equally"> Both equally
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>In your opinion, which matters most today?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="q10" value="What you studied (degree)"> What you studied (degree)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q10" value="What you can do (skills)"> What you can do (skills)
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="q10" value="Both"> Both
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="open">In your own words, what matters more to you and why?</label>
+                    <textarea id="open" name="open" rows="4" placeholder="Share your thoughts..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Your Response</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Floating particles animation
+    function createParticles() {
+        const particleContainer = document.getElementById('particles');
+
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+
+            const size = Math.random() * 4 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 25 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 20) + 's';
+
+            particleContainer.appendChild(particle);
+        }
+    }
+
+    // Video interaction with enhanced animations
+    function playVideo(container) {
+        const video = container.querySelector('video');
+        const allVideos = document.querySelectorAll('video');
+
+        // Pause all other videos and reset their containers
+        allVideos.forEach(v => {
+            if (v !== video) {
+                v.pause();
+                v.currentTime = 0;
+                v.closest('.video-container').style.transform = 'translateY(0) scale(1)';
+            }
+        });
+
+        // Toggle current video with smooth animation
+        if (video.paused) {
+            video.play();
+            container.style.transform = 'translateY(-15px) scale(1.05)';
+            container.style.boxShadow = '0 30px 60px rgba(0,0,0,0.5), 0 0 0 2px rgba(255, 255, 255, 0.3)';
+        } else {
+            video.pause();
+            container.style.transform = 'translateY(0) scale(1)';
+            container.style.boxShadow = '0 15px 35px rgba(0,0,0,0.3)';
+        }
+    }
+
+    // Enhanced scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        createParticles();
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.text-block').forEach(block => {
+            observer.observe(block);
+        });
+
+        document.querySelectorAll('.video-container').forEach((container, index) => {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(50px)';
+            container.style.transition = `opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s`;
+
+            setTimeout(() => {
+                if (container.getBoundingClientRect().top < window.innerHeight) {
+                    container.style.opacity = '1';
+                    container.style.transform = 'translateY(0)';
+                }
+            }, index * 100);
+        });
+
+        // Form submission with enhanced feedback
+        document.getElementById('form').addEventListener('submit', function(e) {
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.innerHTML = 'Submitting...';
+            submitBtn.style.background = 'linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%)';
+            submitBtn.style.borderColor = 'rgba(34, 197, 94, 0.4)';
+
+            setTimeout(() => {
+                submitBtn.innerHTML = 'Thank you! ✨';
+                submitBtn.style.background = 'linear-gradient(135deg, rgba(34, 197, 94, 0.3) 0%, rgba(34, 197, 94, 0.15) 100%)';
+            }, 2000);
+        });
+
+        // Enhanced parallax effect
+        let ticking = false;
+
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const heroSection = document.querySelector('.hero-section');
+            const parallaxSpeed = 0.3;
+
+            if (heroSection) {
+                heroSection.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        // Enhanced hover effects for form elements
+        const formInputs = document.querySelectorAll('input, select, textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.boxShadow = '0 8px 25px rgba(255, 255, 255, 0.1)';
+            });
+
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Typewriter effect with cursor
+        const heroTitle = document.querySelector('.hero-title');
+        const originalText = heroTitle.textContent;
+        heroTitle.textContent = '';
+
+        let i = 0;
+        const typeWriter = () => {
+            if (i < originalText.length) {
+                heroTitle.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 80);
+            } else {
+                // Add blinking cursor effect
+                heroTitle.style.borderRight = '3px solid rgba(255, 255, 255, 0.7)';
+                heroTitle.style.animation += ', blink 1s infinite';
+            }
+        };
+
+        setTimeout(typeWriter, 800);
+
+        // Enhanced click particle system
+        document.addEventListener('click', function(e) {
+            const particleCount = 5;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const angle = (i / particleCount) * Math.PI * 2;
+                const velocity = 50;
+
+                particle.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    width: 4px;
+                    height: 4px;
+                    background: rgba(255, 255, 255, 0.8);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 1000;
+                `;
+
+                document.body.appendChild(particle);
+
+                const x = Math.cos(angle) * velocity;
+                const y = Math.sin(angle) * velocity;
+
+                particle.animate([
+                    {
+                        transform: 'translate(0, 0) scale(1)',
+                        opacity: 1,
+                        background: 'rgba(255, 255, 255, 0.8)'
+                    },
+                    {
+                        transform: `translate(${x}px, ${y}px) scale(0)`,
+                        opacity: 0,
+                        background: 'rgba(255, 255, 255, 0.2)'
+                    }
+                ], {
+                    duration: 600,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                }).onfinish = () => particle.remove();
+            }
+        });
+
+        // Add cursor blink animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes blink {
+                0%, 50% { border-color: rgba(255, 255, 255, 0.7); }
+                51%, 100% { border-color: transparent; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Smooth page load animation
+        document.body.style.opacity = '0';
+        document.body.style.transform = 'translateY(20px)';
+        document.body.style.transition = 'opacity 1s ease, transform 1s ease';
+
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+            document.body.style.transform = 'translateY(0)';
+        }, 100);
+    });
+
+    // Konami code easter egg with enhanced effect
+    let konamiCode = [];
+    const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
+    document.addEventListener('keydown', function(e) {
+        konamiCode.push(e.keyCode);
+        if (konamiCode.length > konamiSequence.length) {
+            konamiCode.shift();
+        }
+
+        if (konamiCode.length === konamiSequence.length &&
+            konamiCode.every((code, index) => code === konamiSequence[index])) {
+
+            // Enhanced easter egg effect
+            document.body.style.animation = 'matrix 5s ease-in-out';
+
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes matrix {
+                    0%, 100% { filter: hue-rotate(0deg) contrast(1); }
+                    25% { filter: hue-rotate(90deg) contrast(1.5); }
+                    50% { filter: hue-rotate(180deg) contrast(1.2); }
+                    75% { filter: hue-rotate(270deg) contrast(1.5); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Create matrix rain effect
+            const matrixContainer = document.createElement('div');
+            matrixContainer.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 9999;
+            `;
+            document.body.appendChild(matrixContainer);
+
+            for (let i = 0; i < 20; i++) {
+                const drop = document.createElement('div');
+                drop.textContent = String.fromCharCode(0x30A0 + Math.random() * 96);
+                drop.style.cssText = `
+                    position: absolute;
+                    left: ${Math.random() * 100}%;
+                    top: -50px;
+                    color: rgba(255, 255, 255, 0.8);
+                    font-family: monospace;
+                    font-size: 18px;
+                    animation: matrixDrop 3s linear infinite;
+                    animation-delay: ${Math.random() * 3}s;
+                `;
+                matrixContainer.appendChild(drop);
+            }
+
+            const dropStyle = document.createElement('style');
+            dropStyle.textContent = `
+                @keyframes matrixDrop {
+                    to { transform: translateY(100vh); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(dropStyle);
+
+            setTimeout(() => {
+                document.body.style.animation = '';
+                matrixContainer.remove();
+            }, 5000);
+
+            konamiCode = [];
+        }
+    });
+</script>
+</body>
+</html>
